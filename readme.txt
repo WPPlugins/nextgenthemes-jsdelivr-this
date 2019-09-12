@@ -5,13 +5,16 @@ Donate link: https://nextgenthemes.com/donate
 Requires at least: 4.3.1
 Requires PHP: 5.6
 Tested up to: 5.2.2
-Stable tag: 0.9.7
+Stable tag: 1.0.0
 License: GPL 3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Free CDN for WordPress Core and Plugin assets.
 
 == Changelog ==
+
+= 2019-09-07 1.0.0 =
+* Run only once per page-load, better function names and some useful comments.
 
 = 2019-08-31 0.9.4 =
 * Coding standards, some minor things.
