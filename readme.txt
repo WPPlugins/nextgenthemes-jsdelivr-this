@@ -5,13 +5,22 @@ Donate link: https://nextgenthemes.com/donate
 Requires at least: 6.2.0
 Requires PHP: 8.0
 Tested up to: 6.8.2
-Stable tag: 1.3.3
+Stable tag: 1.3.6
 License: GPL 3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Free CDN for for all assets from wordpress.org Github and NPM.
 
 == Changelog ==
+
+= 2025-06-12 1.3.6 =
+* New: Add `<link href='https://cdn.jsdelivr.net' crossorigin='anonymous' rel='preconnect' />` to the header to improve performance.
+
+= 2025-10-22 1.3.5 =
+* Fix: Script Modules not working correctly.
+* Improved: Unified URLs for WordPress assets, skip api calls for them.
+* Improved: Code Quality.
+* Improved: Tests.
 
 = 2025-10-12 1.3.3 =
 * Improved: Updated logo.
