@@ -4,8 +4,10 @@
  * Plugin Name:       NextGenThemes jsDelivr CDN
  * Plugin URI:        https://nextgenthemes.com
  * Description:       Serves all available assets from free jsDelivr CDN
- * Version:           1.3.6
- * Requres PHP:       7.4
+ * Version:           1.3.8
+ * Requires at least: 6.5
+ * Requires PHP:      8.0
+ * Text Domain:       nextgenthemes-jsdelivr-this
  * Author:            Nicolas Jonas
  * Author URI:        https://nextgenthemes.com/donate
  * License:           GPL-3.0
@@ -18,7 +20,7 @@ namespace Nextgenthemes\jsDelivrThis;
 
 use WP_HTML_Tag_Processor;
 
-const VERSION = '1.3.6';
+const VERSION = '1.3.8';
 
 add_action( 'after_setup_theme', __NAMESPACE__ . '\after_setup_theme' );
 
@@ -130,14 +132,14 @@ function register_assets(): void {
 
 	wp_register_style(
 		'ngt-jsdelivr-dialog',
-		plugins_url( 'dialog.css', __FILE__ ),
+		plugins_url( 'src/dialog.css', __FILE__ ),
 		array( 'media-views' ),
 		VERSION
 	);
 
 	wp_register_script_module(
 		'ngt-jsdelivr-dialog',
-		plugins_url( 'dialog.js', __FILE__ ),
+		plugins_url( 'src/dialog.mjs', __FILE__ ),
 		array(),
 		VERSION
 	);
@@ -163,12 +165,20 @@ function add_item_to_admin_bar( object $admin_bar ): void {
 	);
 }
 
-function arve_links(): string {
+function arve_links( bool $short = true ): string {
+
+	// translators: %1$s: donation URL, %2$s: ARVE Pro URL
+	$short_pattern = __( 'Please consider <a href="%1$s">a small donation</a> or check out <a href="%2$s">ARVE Pro</a>, to level up your video embeds.', 'nextgenthemes-jsdelivr-this' );
+
+	// translators: %1$s: donation URL, %2$s: ARVE Pro URL
+	$long_pattern = __( 'If this plugin is helpful to you, consider <a href="%1$s">a small donation</a> or check out <a href="%2$s">ARVE Pro</a>, my paid plugin to level up your video embeds by just activating the plugin!', 'nextgenthemes-jsdelivr-this' );
+
+	$pattern = $short ? $short_pattern : $long_pattern;
+
 	return wp_kses(
 		sprintf(
-				// translators: %1$s: link, %2$s: link
-			__( 'Level up your video embeds with <a href="%1$s">ARVE</a> or <a href="%2$s">ARVE Pro</a>', 'nextgenthemes-jsdelivr-this' ),
-			esc_url( 'https://wordpress.org/plugins/advanced-responsive-video-embedder/' ),
+			$pattern,
+			esc_url( 'https://nextgenthemes.com/donate/' ),
 			esc_url( 'https://nextgenthemes.com/plugins/arve-pro/' )
 		),
 		array( 'a' => array( 'href' => array() ) )
@@ -194,25 +204,24 @@ function admin_bar_html(): void {
 	<p>
 		<?php
 		esc_html_e(
+			'You found the little invisible button. Good job, I hope you appreciate how I made this as unobtrusive and not distracting as possible.',
+			'nextgenthemes-jsdelivr-this'
+		);
+		?>
+	</p>
+	<p>
+		<?php
+		esc_html_e(
 			'These are the assets loaded from jsDelivr CDN. Do not worry about old WP versions in the URLs, this is simply because the files were not modified. A sha384 hash check is used so you can be 100% sure the files loaded from jsDelivr are the exact same files that would be served from your server.',
 			'nextgenthemes-jsdelivr-this'
 		);
 		?>
 	</p>
-	<pre></pre>
 	<p>
-		<?php
-		echo wp_kses(
-			sprintf(
-				// translators: %1$s: link, %2$s: link
-				__( 'Level up your video embeds with <a href="%1$s">ARVE</a> or <a href="%2$s">ARVE Pro</a>', 'nextgenthemes-jsdelivr-this' ),
-				esc_url( 'https://wordpress.org/plugins/advanced-responsive-video-embedder/' ),
-				esc_url( 'https://nextgenthemes.com/plugins/arve-pro/' )
-			),
-			array( 'a' => array( 'href' => array() ) )
-		);
-		?>
+		<?php echo arve_links( false ); ?>
 	</p>
+
+	<pre></pre>
 </dialog>
 	<?php
 }
@@ -220,8 +229,8 @@ function admin_bar_html(): void {
 /**
  * Filters the attributes of a script tag.
  *
- * @param array<string, string> $attributes The attributes of the script tag.
- * @return array<string, string>            The filtered attributes.
+ * @param array<string,string> $attributes The attributes of the script tag.
+ * @return array<string,string>            The filtered attributes.
  */
 function filter_script_attributes( array $attributes ): array {
 
@@ -318,7 +327,7 @@ function get_plugin_dir_file( string $plugin_slug ): ?string {
  * @param string $src            The src to detect.
  * @param string $extension      The extension of the file (css or js).
  *
- * @return array<string, string> The array contains 'src' and 'integrity' if file and hash can be detected on the server and the file exists on the CDN. Empty array otherwise
+ * @return array<string,string> The array contains 'src' and 'integrity' if file and hash can be detected on the server and the file exists on the CDN. Empty array otherwise
  */
 function detect_plugin_asset( string $src, string $extension ): array {
 
@@ -534,7 +543,7 @@ function fetch_and_cache_jsdelivr_data( string $file_path, string $transient_nam
 }
 
 /**
- * @param array<string, mixed>|\WP_Error $api_data
+ * @param array<string,mixed>|\WP_Error $api_data
  */
 function process_jsdelivr_api_response( $api_data, object &$result ): void {
 	if ( is_wp_error( $api_data ) ) {
