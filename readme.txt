@@ -5,13 +5,18 @@ Donate link: https://nextgenthemes.com/donate
 Requires at least: 6.5
 Requires PHP: 8.0
 Tested up to: 7.0
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPL 3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Free CDN for for all assets from wordpress.org Github and NPM.
 
 ## Changelog
+
+### 2026-12-02 1.3.9
+
+* Fix: Stop rewriting WordPress core assets to hardcoded `gh/WordPress/WordPress` CDN URLs. Core files now go through the jsDelivr hash lookup again, so only files that actually exist on the CDN are rewritten.
+* Improved: Skip the CDN detection tests on GitHub Actions and on WordPress pre-release builds (RC, beta, alpha), jsDelivr's hash lookup is not dependable there.
 
 ### 2026-08-20 1.3.8
 
